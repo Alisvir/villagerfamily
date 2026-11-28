@@ -36,6 +36,15 @@ public final class FamilyCommands {
                 .then(Commands.literal("entity")
                         .then(Commands.argument("uuid", StringArgumentType.word()).executes(FamilyCommands::entity)))
                 .then(Commands.literal("beds").executes(FamilyCommands::beds))
+                .then(Commands.literal("settlers")
+                        .requires(src -> src.hasPermission(2))
+                        .executes(ctx -> {
+                            boolean ok = Settlers.trySpawn(ctx.getSource().getLevel(),
+                                    BlockPos.containing(ctx.getSource().getPosition()), true);
+                            if (ok) ctx.getSource().sendSuccess(() -> Component.translatable("villagerfamily.cmd.settlers_ok"), false);
+                            else ctx.getSource().sendFailure(Component.translatable("villagerfamily.cmd.settlers_fail"));
+                            return ok ? 1 : 0;
+                        }))
                 .then(Commands.literal("list")
                         .executes(c -> list(c, false))
                         .then(Commands.literal("all").executes(c -> list(c, true)))));

@@ -18,6 +18,9 @@ import java.util.List;
 public class FamilyTreeScreen extends Screen {
     private static final int BH = 20, GAP = 6;
     private static final int LINE = 0xFFA0A0A0, SPOUSE_LINE = 0xFFFF77AA, SELF_FRAME = 0xFFFFC000;
+    private static final int HALF_FATHER_LINE = 0xFF5FA8D3, HALF_MOTHER_LINE = 0xFFD37FB4, EX_LINE = 0xFF707070;
+    /** Дополнительная строка подсказки для узла: «сводная сестра по матери», «расстались». */
+    private final java.util.Map<java.util.UUID, Component> extraInfo = new java.util.HashMap<>();
 
     private final FamilyTreePayload data;
     private final List<int[]> rects = new ArrayList<>(); // x1, y1, x2, y2, color
@@ -38,6 +41,7 @@ public class FamilyTreeScreen extends Screen {
     @Override
     protected void init() {
         rects.clear();
+        extraInfo.clear();
         bw = Math.max(60, Math.min(100, (width - 40) / 4 - GAP));
         int cx = width / 2;
         int yG = 24, yP = yG + BH + 14, yS = yP + BH + 18;
@@ -67,7 +71,8 @@ public class FamilyTreeScreen extends Screen {
         node(data.father(), fatherX, yP);
         node(data.mother(), motherX, yP);
         if (data.father() != null && data.mother() != null)
-            rects.add(new int[]{fatherX + bw, yP + BH / 2, motherX, yP + BH / 2 + 1, SPOUSE_LINE});
+            rects.add(new int[]{fatherX + bw, yP + BH / 2, motherX, yP + BH / 2 + 1,
+                    data.parentsSeparated() ? EX_LINE : SPOUSE_LINE});
 
         // --- я, братья/сёстры, супруги ---
         int selfX = cx - bw / 2;
@@ -79,32 +84,50 @@ public class FamilyTreeScreen extends Screen {
         int sideSlots = Math.max(0, (cx - bw / 2 - 12 - 8) / (bw + GAP));
 
         List<TreeNode> sib = data.siblings();
+        List<Integer> halfFather = new ArrayList<>(), halfMother = new ArrayList<>();
         int sibShown = overflowCount(sib.size(), sideSlots);
         for (int i = 0; i < sibShown; i++) {
             int x = selfX - 12 - (i + 1) * bw - i * GAP;
-            node(sib.get(i), x, yS);
-            rowCenters.add(mid(x));
+            TreeNode n = sib.get(i);
+            int kind = data.siblingKinds().get(i);
+            if (kind != 0) {
+                String who = (kind == 1 ? "father." : "mother.") + (n.male() ? "m" : "f");
+                extraInfo.put(n.id(), Component.translatable("villagerfamily.gui.half." + who)
+                        .withStyle(kind == 1 ? ChatFormatting.BLUE : ChatFormatting.LIGHT_PURPLE));
+            }
+            node(n, x, yS);
+            if (kind == 0) rowCenters.add(mid(x));
+            else if (kind == 1) halfFather.add(mid(x));
+            else halfMother.add(mid(x));
         }
         if (sibShown < sib.size()) {
             int x = selfX - 12 - (sibShown + 1) * bw - sibShown * GAP;
             more(sib.subList(sibShown, sib.size()), x, yS);
-            rowCenters.add(mid(x));
         }
 
         List<TreeNode> sp = data.spouses();
         int spShown = overflowCount(sp.size(), sideSlots);
         for (int i = 0; i < spShown; i++) {
             int x = selfX + bw + 12 + i * (bw + GAP);
+            if (data.spouseSeparated().get(i))
+                extraInfo.put(sp.get(i).id(), Component.translatable("villagerfamily.gui.separated").withStyle(ChatFormatting.RED));
             node(sp.get(i), x, yS);
         }
         if (spShown < sp.size()) more(sp.subList(spShown, sp.size()), selfX + bw + 12 + spShown * (bw + GAP), yS);
-        if (!sp.isEmpty())
-            rects.add(new int[]{selfX + bw + 2, yS + BH / 2, selfX + bw + 12, yS + BH / 2 + 1, SPOUSE_LINE});
+        if (!sp.isEmpty()) {
+            int color = data.spouseSeparated().get(0) ? EX_LINE : SPOUSE_LINE;
+            rects.add(new int[]{selfX + bw + 2, yS + BH / 2, selfX + bw + 12, yS + BH / 2 + 1, color});
+        }
 
+        // Родные братья/сёстры — от обоих родителей; сводные — только от общего родителя, своим цветом
         List<Integer> parentCenters = new ArrayList<>();
         if (data.father() != null) parentCenters.add(mid(fatherX));
         if (data.mother() != null) parentCenters.add(mid(motherX));
-        if (!parentCenters.isEmpty()) connect(toArr(parentCenters), yP + BH, toArr(rowCenters), yS - 2);
+        if (!parentCenters.isEmpty()) connect(toArr(parentCenters), yP + BH, toArr(rowCenters), yS - 2, LINE, 0);
+        if (data.father() != null && !halfFather.isEmpty())
+            connect(new int[]{mid(fatherX)}, yP + BH, toArr(halfFather), yS - 2, HALF_FATHER_LINE, -5);
+        if (data.mother() != null && !halfMother.isEmpty())
+            connect(new int[]{mid(motherX)}, yP + BH, toArr(halfMother), yS - 2, HALF_MOTHER_LINE, 5);
 
         // --- дети ---
         int perRow = Math.max(1, (width - 20) / (bw + GAP));
@@ -195,19 +218,23 @@ public class FamilyTreeScreen extends Screen {
 
     /** Линии «родители → дети»: вниз от родителей, горизонтальная планка, вниз к детям. */
     private void connect(int[] parents, int parentBottom, int[] kids, int kidsTop) {
-        int midY = (parentBottom + kidsTop) / 2;
+        connect(parents, parentBottom, kids, kidsTop, LINE, 0);
+    }
+
+    private void connect(int[] parents, int parentBottom, int[] kids, int kidsTop, int color, int offset) {
+        int midY = (parentBottom + kidsTop) / 2 + offset;
         int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE;
         for (int p : parents) {
-            rects.add(new int[]{p, parentBottom, p + 1, midY + 1, LINE});
+            rects.add(new int[]{p, parentBottom, p + 1, midY + 1, color});
             minX = Math.min(minX, p);
             maxX = Math.max(maxX, p);
         }
         for (int k : kids) {
-            rects.add(new int[]{k, midY, k + 1, kidsTop, LINE});
+            rects.add(new int[]{k, midY, k + 1, kidsTop, color});
             minX = Math.min(minX, k);
             maxX = Math.max(maxX, k);
         }
-        rects.add(new int[]{minX, midY, maxX + 1, midY + 1, LINE});
+        rects.add(new int[]{minX, midY, maxX + 1, midY + 1, color});
     }
 
     // ---------- тексты ----------
@@ -264,12 +291,19 @@ public class FamilyTreeScreen extends Screen {
     private Component tooltip(TreeNode n, boolean clickable) {
         MutableComponent t = Component.empty();
         t.append(label(n));
+        Component extra = extraInfo.get(n.id());
+        if (extra != null) t.append("\n").append(extra);
         if (!n.maiden().isEmpty())
             t.append("\n").append(maiden(n).withStyle(ChatFormatting.GRAY));
         t.append("\n").append(status(n));
         t.append("\n").append(Component.translatable("villagerfamily.gui.profession", profession(n)));
         t.append("\n").append(born(n));
         t.append("\n").append(Component.translatable("villagerfamily.gui.children", n.children()));
+        for (String trait : n.traits())
+            t.append("\n").append(Component.literal("• ").withStyle(ChatFormatting.DARK_AQUA))
+                    .append(Component.translatable("villagerfamily.trait." + trait).withStyle(ChatFormatting.AQUA))
+                    .append(Component.literal(" — ").withStyle(ChatFormatting.DARK_GRAY))
+                    .append(Component.translatable("villagerfamily.trait." + trait + ".desc").withStyle(ChatFormatting.GRAY));
         if (n.status() != LifeStatus.ALIVE && !n.cause().isEmpty())
             t.append("\n").append(Component.literal(n.cause()).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
         if (clickable)
@@ -293,6 +327,8 @@ public class FamilyTreeScreen extends Screen {
         MutableComponent l2 = Component.empty().append(born(s))
                 .append(sep).append(Component.translatable("villagerfamily.gui.children", s.children()));
         if (!s.maiden().isEmpty()) l2.append(sep).append(maiden(s));
+        for (String trait : s.traits())
+            l2.append(sep).append(Component.translatable("villagerfamily.trait." + trait).withStyle(ChatFormatting.AQUA));
         info2 = l2;
     }
 }

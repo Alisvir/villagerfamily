@@ -19,6 +19,9 @@ public class VillagerFamily {
         NeoForge.EVENT_BUS.addListener(FamilyEvents::onDeath);
         NeoForge.EVENT_BUS.addListener(FamilyEvents::onConversion);
         NeoForge.EVENT_BUS.addListener(FamilyEvents::onInteract);
+        NeoForge.EVENT_BUS.addListener(FamilyEvents::onEntityTick);
+        NeoForge.EVENT_BUS.addListener(FamilyEvents::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(FamilyEvents::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(FamilyCommands::register);
     }
 }

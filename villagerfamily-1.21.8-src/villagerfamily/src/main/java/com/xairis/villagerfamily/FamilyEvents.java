@@ -1,6 +1,14 @@
 package com.xairis.villagerfamily;
 
+import com.xairis.villagerfamily.data.FamilyData;
+import com.xairis.villagerfamily.data.Traits;
 import com.xairis.villagerfamily.data.VillagerRecord;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LecternBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -23,6 +31,37 @@ public final class FamilyEvents {
         if (e.getLevel() instanceof ServerLevel sl && e.getEntity() instanceof Villager v) {
             VillagerRecord r = FamilyLogic.ensureRecord(sl, v);
             FamilyLogic.applyName(v, r);
+            FamilyLogic.applyTraits(v, r);
+        }
+    }
+
+    /** Весельчаки иногда радуются без повода. */
+    public static void onEntityTick(EntityTickEvent.Post e) {
+        if (!(e.getEntity() instanceof Villager v) || v.tickCount % 200 != 0) return;
+        if (!(v.level() instanceof ServerLevel sl) || sl.random.nextInt(3) != 0) return;
+        VillagerRecord r = FamilyData.get(sl.getServer()).byEntity(v.getUUID());
+        if (FamilyLogic.hasTrait(r, Traits.CHEERFUL)) {
+            sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, v.getX(), v.getY() + 1.8, v.getZ(), 5, 0.3, 0.3, 0.3, 0.0);
+        }
+    }
+
+    public static void onLevelTick(LevelTickEvent.Post e) {
+        if (e.getLevel() instanceof ServerLevel sl) Settlers.tick(sl);
+    }
+
+    /** ПКМ пустой рукой по пустой кафедре (или Shift+ПКМ по любой) — летопись деревни. */
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock e) {
+        if (e.getHand() != InteractionHand.MAIN_HAND || !Config.CHRONICLE_ON_LECTERN.get()) return;
+        BlockState state = e.getLevel().getBlockState(e.getPos());
+        if (!state.is(Blocks.LECTERN)) return;
+        Player p = e.getEntity();
+        if (!p.getMainHandItem().isEmpty()) return;
+        if (state.getValue(LecternBlock.HAS_BOOK) && !p.isShiftKeyDown()) return; // обычная книга на кафедре
+
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        if (p instanceof ServerPlayer sp && e.getLevel() instanceof ServerLevel sl) {
+            FamilyLogic.sendChronicle(sl, sp, e.getPos());
         }
     }
 

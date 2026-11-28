@@ -26,6 +26,7 @@ public class VillagerRecord {
     public long deathDay = -1;
     public String deathCause;
     public String profession;      // например "minecraft:farmer"
+    public final List<String> traits = new ArrayList<>(); // черты характера
 
     public VillagerRecord(UUID id) {
         this.id = id;
@@ -50,14 +51,15 @@ public class VillagerRecord {
             Codec.LONG.optionalFieldOf("born", -1L).forGetter(r -> r.bornDay),
             Codec.LONG.optionalFieldOf("death", -1L).forGetter(r -> r.deathDay),
             Codec.STRING.optionalFieldOf("cause").forGetter(r -> Optional.ofNullable(r.deathCause)),
-            Codec.STRING.optionalFieldOf("profession").forGetter(r -> Optional.ofNullable(r.profession))
+            Codec.STRING.optionalFieldOf("profession").forGetter(r -> Optional.ofNullable(r.profession)),
+            Codec.STRING.listOf().optionalFieldOf("traits", List.of()).forGetter(r -> r.traits)
     ).apply(i, VillagerRecord::decode));
 
     private static VillagerRecord decode(UUID id, Optional<UUID> entity, String first, String surname,
                                          Optional<String> maiden, Gender gender, Optional<UUID> father,
                                          Optional<UUID> mother, List<UUID> children, List<UUID> spouses,
                                          LifeStatus status, Long born, Long death, Optional<String> cause,
-                                         Optional<String> profession) {
+                                         Optional<String> profession, List<String> traits) {
         VillagerRecord r = new VillagerRecord(id);
         r.entityId = entity.orElse(null);
         r.firstName = first;
@@ -73,6 +75,7 @@ public class VillagerRecord {
         r.deathDay = death;
         r.deathCause = cause.orElse(null);
         r.profession = profession.orElse(null);
+        r.traits.addAll(traits);
         return r;
     }
 }

@@ -1,5 +1,6 @@
 package com.xairis.villagerfamily.client;
 
+import com.xairis.villagerfamily.network.ChroniclePayload;
 import com.xairis.villagerfamily.network.FamilyTreePayload;
 import net.minecraft.client.Minecraft;
 
@@ -16,6 +17,16 @@ public final class ClientPayloadHandler {
         Minecraft mc = Minecraft.getInstance();
         if (!(mc.screen instanceof FamilyTreeScreen)) HISTORY.clear();
         mc.setScreen(new FamilyTreeScreen(payload));
+    }
+
+    public static void handleChronicle(ChroniclePayload payload) {
+        Minecraft.getInstance().setScreen(new ChronicleScreen(payload));
+    }
+
+    /** Открыть древо жителя (например, из летописи). */
+    public static void openTree(UUID id) {
+        HISTORY.clear();
+        request(id);
     }
 
     public static void navigate(UUID from, UUID to) {

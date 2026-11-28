@@ -12,5 +12,7 @@ public final class Network {
         // Обработчик вызывается только на клиенте; на сервере класс клиента не загружается.
         registrar.playToClient(FamilyTreePayload.TYPE, FamilyTreePayload.STREAM_CODEC,
                 (payload, ctx) -> ctx.enqueueWork(() -> ClientPayloadHandler.handle(payload)));
+        registrar.playToClient(ChroniclePayload.TYPE, ChroniclePayload.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> ClientPayloadHandler.handleChronicle(payload)));
     }
 }
