@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.xairis.foxtaming.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "WolfMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

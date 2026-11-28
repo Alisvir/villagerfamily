@@ -1,0 +1,29 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "foxtaming"
+version = "1.0.0"
+displayName = "Fox Taming"
+authors = "Xairis"
+description = '''
+Приручайте взрослых лис сладкими ягодами. Ручная лиса умеет всё, что умеет собака.
+'''
+
+[[mixins]]
+config = "foxtaming.mixins.json"
+
+[[dependencies.foxtaming]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.8,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.foxtaming]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.8,1.21.9)"
+ordering = "NONE"
+side = "BOTH"
