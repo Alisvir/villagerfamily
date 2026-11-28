@@ -144,8 +144,10 @@ public final class FamilyLogic {
         }
         boolean couple = father.gender == Gender.MALE && mother.gender == Gender.FEMALE;
 
-        // Жена берёт фамилию мужа
-        if (couple && Config.WIFE_TAKES_SURNAME.get() && !father.surname.equals(mother.surname)) {
+        // Новая пара: один раз решаем, возьмёт ли жена фамилию мужа (по умолчанию 50 на 50)
+        boolean newPair = !father.spouses.contains(mother.id);
+        if (couple && newPair && !father.surname.equals(mother.surname)
+                && level.random.nextDouble() < Config.WIFE_TAKES_SURNAME_CHANCE.get()) {
             if (mother.maidenSurname == null) mother.maidenSurname = mother.surname;
             mother.surname = father.surname;
             refreshName(server, mother);
@@ -156,7 +158,9 @@ public final class FamilyLogic {
         VillagerRecord c = new VillagerRecord(UUID.randomUUID());
         c.gender = NameGenerator.randomGender(level.random);
         c.firstName = NameGenerator.firstName(c.gender, level.random);
-        c.surname = father.surname; // фамилия отца
+        // фамилия отца или матери (если мать взяла фамилию мужа — они совпадают)
+        c.surname = level.random.nextDouble() < Config.CHILD_FATHER_SURNAME_CHANCE.get()
+                ? father.surname : mother.surname;
         c.father = father.id;
         c.mother = mother.id;
         c.bornDay = currentDay(server);
@@ -242,6 +246,12 @@ public final class FamilyLogic {
         return out;
     }
 
+    /** Девичья фамилия замужней женщины (даже если она её не меняла), иначе пусто. */
+    private static String maidenFor(VillagerRecord r) {
+        if (r.gender != Gender.FEMALE || (r.spouses.isEmpty() && r.maidenSurname == null)) return "";
+        return NameGenerator.displaySurname(r.maidenSurname != null ? r.maidenSurname : r.surname, r.gender);
+    }
+
     private static TreeNode node(MinecraftServer server, VillagerRecord r) {
         if (r == null) return null;
         boolean baby = false;
@@ -250,7 +260,7 @@ public final class FamilyLogic {
             baby = v.isBaby();
         }
         return new TreeNode(r.id, fullName(r),
-                r.maidenSurname == null ? "" : NameGenerator.displaySurname(r.maidenSurname, r.gender),
+                maidenFor(r),
                 r.gender == Gender.MALE, r.status, r.profession == null ? "" : r.profession,
                 r.bornDay, r.deathDay, r.deathCause == null ? "" : r.deathCause, r.children.size(), baby);
     }

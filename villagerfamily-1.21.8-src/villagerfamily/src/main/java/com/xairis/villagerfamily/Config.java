@@ -13,9 +13,13 @@ public final class Config {
             .comment("Запретить детей у родителей с детьми и у братьев/сестёр")
             .define("preventIncest", true);
 
-    public static final ModConfigSpec.BooleanValue WIFE_TAKES_SURNAME = B
-            .comment("Жена берёт фамилию мужа при рождении общего ребёнка")
-            .define("wifeTakesSurname", true);
+    public static final ModConfigSpec.DoubleValue WIFE_TAKES_SURNAME_CHANCE = B
+            .comment("Шанс, что жена возьмёт фамилию мужа (0.0 — никогда, 1.0 — всегда). Решается один раз на пару")
+            .defineInRange("wifeTakesSurnameChance", 0.5, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue CHILD_FATHER_SURNAME_CHANCE = B
+            .comment("Шанс, что ребёнок получит фамилию отца (иначе — текущую фамилию матери)")
+            .defineInRange("childFatherSurnameChance", 0.5, 0.0, 1.0);
 
     public static final ModConfigSpec.BooleanValue SHOW_NAMES = B
             .comment("Показывать имя жителя (как с биркой)")

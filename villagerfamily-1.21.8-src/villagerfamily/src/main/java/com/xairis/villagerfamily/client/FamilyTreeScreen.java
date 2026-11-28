@@ -265,7 +265,7 @@ public class FamilyTreeScreen extends Screen {
         MutableComponent t = Component.empty();
         t.append(label(n));
         if (!n.maiden().isEmpty())
-            t.append("\n").append(Component.translatable("villagerfamily.gui.maiden", n.maiden()).withStyle(ChatFormatting.GRAY));
+            t.append("\n").append(maiden(n).withStyle(ChatFormatting.GRAY));
         t.append("\n").append(status(n));
         t.append("\n").append(Component.translatable("villagerfamily.gui.profession", profession(n)));
         t.append("\n").append(born(n));
@@ -277,6 +277,12 @@ public class FamilyTreeScreen extends Screen {
         return t;
     }
 
+    /** «Девичья фамилия: X» или «Девичья фамилия: X (не меняла)». */
+    private static MutableComponent maiden(TreeNode n) {
+        boolean kept = n.name().endsWith(" " + n.maiden());
+        return Component.translatable(kept ? "villagerfamily.gui.maiden_kept" : "villagerfamily.gui.maiden", n.maiden());
+    }
+
     private void buildInfo() {
         TreeNode s = data.self();
         Component sep = Component.literal("  •  ").withStyle(ChatFormatting.DARK_GRAY);
@@ -286,7 +292,7 @@ public class FamilyTreeScreen extends Screen {
                 .append(sep).append(profession(s));
         MutableComponent l2 = Component.empty().append(born(s))
                 .append(sep).append(Component.translatable("villagerfamily.gui.children", s.children()));
-        if (!s.maiden().isEmpty()) l2.append(sep).append(Component.translatable("villagerfamily.gui.maiden", s.maiden()));
+        if (!s.maiden().isEmpty()) l2.append(sep).append(maiden(s));
         info2 = l2;
     }
 }

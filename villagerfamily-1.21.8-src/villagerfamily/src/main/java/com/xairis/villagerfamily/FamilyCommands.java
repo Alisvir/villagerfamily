@@ -12,7 +12,11 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.ai.village.poi.PoiManager;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 import java.util.ArrayList;
@@ -31,6 +35,7 @@ public final class FamilyCommands {
                         .then(Commands.argument("id", StringArgumentType.word()).executes(FamilyCommands::tree)))
                 .then(Commands.literal("entity")
                         .then(Commands.argument("uuid", StringArgumentType.word()).executes(FamilyCommands::entity)))
+                .then(Commands.literal("beds").executes(FamilyCommands::beds))
                 .then(Commands.literal("list")
                         .executes(c -> list(c, false))
                         .then(Commands.literal("all").executes(c -> list(c, true)))));
@@ -69,6 +74,20 @@ public final class FamilyCommands {
         }
         src.sendFailure(Component.translatable("villagerfamily.cmd.not_found"));
         return 0;
+    }
+
+    /** Диагностика: сколько кроватей и жителей вокруг и сколько кроватей свободно. */
+    private static int beds(CommandContext<CommandSourceStack> ctx) {
+        var src = ctx.getSource();
+        var level = src.getLevel();
+        BlockPos pos = BlockPos.containing(src.getPosition());
+        var poi = level.getPoiManager();
+        long total = poi.getCountInRange(p -> p.is(PoiTypes.HOME), pos, 48, PoiManager.Occupancy.ANY);
+        long free = poi.getCountInRange(p -> p.is(PoiTypes.HOME), pos, 48, PoiManager.Occupancy.HAS_SPACE);
+        int villagers = level.getEntitiesOfClass(Villager.class, new AABB(pos).inflate(48)).size();
+        src.sendSuccess(() -> Component.translatable("villagerfamily.cmd.beds", total, free, villagers)
+                .withStyle(free > 0 ? ChatFormatting.GREEN : ChatFormatting.RED), false);
+        return (int) free;
     }
 
     private static int list(CommandContext<CommandSourceStack> ctx, boolean all) {

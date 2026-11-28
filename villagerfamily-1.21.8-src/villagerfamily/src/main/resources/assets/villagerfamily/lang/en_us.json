@@ -6,7 +6,7 @@
   "villagerfamily.gui.born.m": "Born on day %s",
   "villagerfamily.gui.born.f": "Born on day %s",
   "villagerfamily.gui.age": "(age: %s days)",
-  "villagerfamily.gui.maiden": "née %s",
+  "villagerfamily.gui.maiden": "Maiden name: %s",
   "villagerfamily.gui.profession": "Profession: %s",
   "villagerfamily.gui.children": "Children: %s",
   "villagerfamily.gui.click": "Click to open their tree",
@@ -24,5 +24,7 @@
   "villagerfamily.cmd.more": "...and %s more",
   "villagerfamily.cmd.click": "Open family tree",
   "villagerfamily.cmd.not_found": "Villager not found in the family records",
-  "villagerfamily.gui.open_tree": "Family tree"
+  "villagerfamily.gui.open_tree": "Family tree",
+  "villagerfamily.gui.maiden_kept": "Maiden name: %s (kept it)",
+  "villagerfamily.cmd.beds": "Beds within 48: %s, free: %s, villagers: %s"
 }

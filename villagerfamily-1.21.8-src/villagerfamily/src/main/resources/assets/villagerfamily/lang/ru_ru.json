@@ -6,7 +6,7 @@
   "villagerfamily.gui.born.m": "Родился в день %s",
   "villagerfamily.gui.born.f": "Родилась в день %s",
   "villagerfamily.gui.age": "(возраст: %s дн.)",
-  "villagerfamily.gui.maiden": "Урожд. %s",
+  "villagerfamily.gui.maiden": "Девичья фамилия: %s",
   "villagerfamily.gui.profession": "Профессия: %s",
   "villagerfamily.gui.children": "Детей: %s",
   "villagerfamily.gui.click": "Нажмите, чтобы открыть древо",
@@ -24,5 +24,7 @@
   "villagerfamily.cmd.more": "...и ещё %s",
   "villagerfamily.cmd.click": "Открыть родословную",
   "villagerfamily.cmd.not_found": "Житель не найден в родословной",
-  "villagerfamily.gui.open_tree": "Родословная"
+  "villagerfamily.gui.open_tree": "Родословная",
+  "villagerfamily.gui.maiden_kept": "Девичья фамилия: %s (не меняла)",
+  "villagerfamily.cmd.beds": "Кроватей в радиусе 48: %s, свободных: %s, жителей: %s"
 }
