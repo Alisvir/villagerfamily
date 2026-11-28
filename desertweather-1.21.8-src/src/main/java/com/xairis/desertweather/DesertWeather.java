@@ -6,6 +6,10 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -47,6 +51,8 @@ public class DesertWeather {
         NeoForge.EVENT_BUS.addListener(DesertWeather::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(DesertWeather::onLevelTick);
         NeoForge.EVENT_BUS.addListener(DesertWeather::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(DesertWeather::onLogin);
+        modBus.addListener(DesertWeather::onRegisterPayloads);
 
         if (dist.isClient()) ClientWeather.init(modBus);
     }
@@ -56,10 +62,37 @@ public class DesertWeather {
     }
 
     /** Сервер: в пустыне идёт настоящий дождь, только пока в мире гроза. */
+    private static boolean wasRaining;
+
     private static void onLevelTick(LevelTickEvent.Post e) {
         if (e.getLevel() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
             DesertState.desertRain = Config.DESERT_RAIN.get() && level.isThundering();
+
+            // Снегопад: решается один раз в начале каждого дождя. Гроза — всегда дождь.
+            boolean raining = level.isRaining();
+            boolean snow = DesertState.snowfall;
+            if (raining && !wasRaining) {
+                snow = Config.SNOWFALL.get() && !level.isThundering()
+                        && level.random.nextDouble() < Config.SNOWFALL_CHANCE.get();
+            }
+            if (!raining || level.isThundering()) snow = false;
+            wasRaining = raining;
+            if (snow != DesertState.snowfall) {
+                DesertState.snowfall = snow;
+                PacketDistributor.sendToAllPlayers(new SnowfallPayload(snow));
+            }
         }
+    }
+
+    private static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
+        if (e.getEntity() instanceof ServerPlayer sp) {
+            PacketDistributor.sendToPlayer(sp, new SnowfallPayload(DesertState.snowfall));
+        }
+    }
+
+    private static void onRegisterPayloads(RegisterPayloadHandlersEvent e) {
+        e.registrar("1").playToClient(SnowfallPayload.TYPE, SnowfallPayload.STREAM_CODEC,
+                (payload, ctx) -> DesertState.snowfall = payload.snowfall());
     }
 
     /** Без шлема в бурю идти тяжело — лёгкое замедление. */

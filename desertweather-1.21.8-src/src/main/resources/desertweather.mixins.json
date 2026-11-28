@@ -4,7 +4,8 @@
   "package": "com.xairis.desertweather.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "BiomeMixin"
+    "BiomeMixin",
+    "SnowLayerBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1

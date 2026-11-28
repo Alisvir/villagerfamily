@@ -15,6 +15,8 @@ public final class DesertState {
     private static final Set<Biome> DESERTS = ConcurrentHashMap.newKeySet();
     /** Идёт ли сейчас «пустынный дождь» (обновляется и сервером, и клиентом). */
     public static volatile boolean desertRain;
+    /** Идёт ли сейчас снегопад в зелёных биомах (решает сервер, клиенту приходит пакетом). */
+    public static volatile boolean snowfall;
 
     private DesertState() {}
 
@@ -30,6 +32,13 @@ public final class DesertState {
 
     public static boolean isDesert(Biome biome) {
         return DESERTS.contains(biome);
+    }
+
+    /** Зелёный биом, где может пойти «внезапный» снег: с осадками, не холодный, не пустыня. */
+    public static boolean isSnowfallBiome(Biome biome) {
+        if (!Config.SNOWFALL.get() || isDesert(biome) || !biome.hasPrecipitation()) return false;
+        float t = biome.getBaseTemperature();
+        return t > 0.15F && t <= Config.SNOWFALL_MAX_TEMPERATURE.get();
     }
 
     public static boolean isSandstorm(Level level, BlockPos pos) {
