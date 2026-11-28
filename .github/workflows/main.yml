@@ -1,4 +1,4 @@
-name: Build mod
+name: Build mods
 
 on:
   push:
@@ -19,13 +19,18 @@ jobs:
         with:
           gradle-version: "8.14.3"
 
-      - name: Build
+      - name: Build all mods
         run: |
-          cd "$(dirname "$(find . -name settings.gradle | head -1)")"
-          echo "Project folder: $(pwd)"
-          gradle build --no-daemon
+          failed=""
+          for f in $(find . -name settings.gradle -not -path "*/build/*"); do
+            d=$(dirname "$f")
+            echo "========== $d =========="
+            (cd "$d" && gradle build --no-daemon) || failed="$failed $d"
+          done
+          if [ -n "$failed" ]; then echo "FAILED:$failed"; exit 1; fi
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: villagerfamily-mod
+          name: mods
           path: "**/build/libs/*.jar"
