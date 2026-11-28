@@ -23,8 +23,8 @@ import net.minecraft.world.level.storage.ValueOutput;
  * снаружи — лиса (модель, текстура, звуки).
  */
 public class TamedFox extends Wolf {
-    private static final EntityDataAccessor<Boolean> SNOW =
-            SynchedEntityData.defineId(TamedFox.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<String> SKIN =
+            SynchedEntityData.defineId(TamedFox.class, EntityDataSerializers.STRING);
 
     public TamedFox(EntityType<? extends TamedFox> type, Level level) {
         super(type, level);
@@ -33,27 +33,32 @@ public class TamedFox extends Wolf {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(SNOW, false);
+        builder.define(SKIN, FoxSkins.RED);
+    }
+
+    /** Природный окрас (red, snow, silver, cross, ...). */
+    public String getSkin() {
+        return this.entityData.get(SKIN);
+    }
+
+    public void setSkin(String skin) {
+        this.entityData.set(SKIN, skin);
     }
 
     public boolean isSnow() {
-        return this.entityData.get(SNOW);
-    }
-
-    public void setSnow(boolean snow) {
-        this.entityData.set(SNOW, snow);
+        return FoxSkins.SNOW.equals(getSkin());
     }
 
     @Override
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
-        output.putBoolean("SnowFox", isSnow());
+        output.putString("FoxSkin", getSkin());
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
-        setSnow(input.getBooleanOr("SnowFox", false));
+        setSkin(input.getStringOr("FoxSkin", FoxSkins.RED));
     }
 
     /** Ест то же, что собака, плюс ягоды. */
@@ -67,8 +72,9 @@ public class TamedFox extends Wolf {
     public Wolf getBreedOffspring(ServerLevel level, AgeableMob otherParent) {
         TamedFox baby = FoxTaming.TAMED_FOX.get().create(level, EntitySpawnReason.BREEDING);
         if (baby == null) return null;
-        boolean otherSnow = otherParent instanceof TamedFox f && f.isSnow();
-        baby.setSnow(level.random.nextBoolean() ? isSnow() : otherSnow);
+        String otherSkin = otherParent instanceof TamedFox f ? f.getSkin() : getSkin();
+        if (level.random.nextInt(10) == 0) baby.setSkin(FoxSkins.random(level.random.nextBoolean(), level.random));
+        else baby.setSkin(level.random.nextBoolean() ? getSkin() : otherSkin);
         if (this.isTame() && this.getOwner() instanceof Player owner) {
             baby.tame(owner);
         }

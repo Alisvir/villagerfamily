@@ -1,6 +1,7 @@
 package com.xairis.foxtaming.client;
 
 import com.xairis.foxtaming.FoxTaming;
+import net.minecraft.world.entity.EntityType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -13,5 +14,6 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(FoxTaming.TAMED_FOX.get(), TamedFoxRenderer::new);
+        event.registerEntityRenderer(EntityType.FOX, WildFoxRenderer::new); // окрасы диких лис
     }
 }

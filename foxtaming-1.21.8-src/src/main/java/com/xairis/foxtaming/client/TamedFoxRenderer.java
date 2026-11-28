@@ -5,26 +5,24 @@ import net.minecraft.client.model.FoxModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.AgeableMobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.state.FoxRenderState;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.animal.Fox;
 
-/** Рисуем ручную лису обычной моделью и текстурами лисы. */
-public class TamedFoxRenderer extends AgeableMobRenderer<TamedFox, FoxRenderState, FoxModel> {
-    private static final ResourceLocation RED = ResourceLocation.withDefaultNamespace("textures/entity/fox/fox.png");
-    private static final ResourceLocation SNOW = ResourceLocation.withDefaultNamespace("textures/entity/fox/snow_fox.png");
+
+/** Ручная лиса: модель обычной лисы, текстура — по окрасу. */
+public class TamedFoxRenderer extends AgeableMobRenderer<TamedFox, TamedFoxRenderState, FoxModel> {
 
     public TamedFoxRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new FoxModel(ctx.bakeLayer(ModelLayers.FOX)), new FoxModel(ctx.bakeLayer(ModelLayers.FOX_BABY)), 0.4F);
     }
 
     @Override
-    public FoxRenderState createRenderState() {
-        return new FoxRenderState();
+    public TamedFoxRenderState createRenderState() {
+        return new TamedFoxRenderState();
     }
 
     @Override
-    public void extractRenderState(TamedFox fox, FoxRenderState state, float partialTick) {
+    public void extractRenderState(TamedFox fox, TamedFoxRenderState state, float partialTick) {
         super.extractRenderState(fox, state, partialTick);
         state.isSitting = fox.isInSittingPose();
         state.isSleeping = false;
@@ -34,10 +32,12 @@ public class TamedFoxRenderer extends AgeableMobRenderer<TamedFox, FoxRenderStat
         state.crouchAmount = 0.0F;
         state.headRollAngle = 0.0F;
         state.variant = fox.isSnow() ? Fox.Variant.SNOW : Fox.Variant.RED;
+
+        state.texture = FoxTextures.get(fox.getSkin(), false);
     }
 
     @Override
-    public ResourceLocation getTextureLocation(FoxRenderState state) {
-        return state.variant == Fox.Variant.SNOW ? SNOW : RED;
+    public ResourceLocation getTextureLocation(TamedFoxRenderState state) {
+        return state.texture != null ? state.texture : FoxTextures.get("red", false);
     }
 }

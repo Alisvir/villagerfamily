@@ -50,7 +50,7 @@ public final class FoxTamingEvents {
         tamed.setXRot(fox.getXRot());
         tamed.yBodyRot = fox.yBodyRot;
         tamed.yHeadRot = fox.yHeadRot;
-        tamed.setSnow(fox.getVariant() == Fox.Variant.SNOW);
+        tamed.setSkin(FoxSkins.forFox(fox)); // окрас не меняется при приручении
         if (fox.hasCustomName()) {
             tamed.setCustomName(fox.getCustomName());
             tamed.setCustomNameVisible(fox.isCustomNameVisible());
