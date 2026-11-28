@@ -1,0 +1,8 @@
+{
+  "sandstorm": {
+    "sounds": [
+      { "name": "minecraft:item/elytra/elytra_loop", "stream": false }
+    ],
+    "subtitle": "subtitles.desertweather.sandstorm"
+  }
+}

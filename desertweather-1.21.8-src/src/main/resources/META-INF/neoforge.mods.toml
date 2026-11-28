@@ -1,0 +1,29 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "desertweather"
+version = "1.0.0"
+displayName = "Desert Weather"
+authors = "Xairis"
+description = '''
+Песчаные бури и ливни в пустыне.
+'''
+
+[[mixins]]
+config = "desertweather.mixins.json"
+
+[[dependencies.desertweather]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.8,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.desertweather]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.8,1.21.9)"
+ordering = "NONE"
+side = "BOTH"
