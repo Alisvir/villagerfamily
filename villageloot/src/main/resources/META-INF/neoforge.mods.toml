@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "villageloot"
+version = "1.0.0"
+displayName = "Village Loot Limiter"
+authors = "Xairis"
+description = '''
+Сколько бы домов ни было в деревне, сундуков с лутом в ней — как в ванилле.
+'''
+
+[[dependencies.villageloot]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.8,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.villageloot]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.8,1.21.9)"
+ordering = "NONE"
+side = "BOTH"
