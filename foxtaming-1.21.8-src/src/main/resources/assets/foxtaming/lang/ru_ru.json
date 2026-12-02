@@ -1,3 +1,16 @@
 {
-  "entity.foxtaming.tamed_fox": "Ручная лиса"
+  "entity.foxtaming.tamed_fox": "Ручная лиса",
+  "item.foxtaming.fox_whistle": "Свисток для лис",
+  "item.foxtaming.fox_gift_stick": "Палочка дарения",
+  "foxtaming.whistle.called": "Свисток: к вам прибежало лис — %s",
+  "foxtaming.whistle.none": "Ваших свободных лис рядом нет (сидящие не прибегают; лисы должны быть в этом мире и в прогруженных чанках)",
+  "foxtaming.gift.selected": "Лиса %s выбрана в подарок. Теперь нажмите палочкой на игрока",
+  "foxtaming.gift.not_yours": "Это не ваша лиса",
+  "foxtaming.gift.none_selected": "Сначала нажмите палочкой на свою лису",
+  "foxtaming.gift.lost": "Выбранная лиса не найдена — нажмите на неё ещё раз",
+  "foxtaming.gift.self": "Нельзя подарить лису самому себе",
+  "foxtaming.gift.given": "Вы подарили лису %s игроку %s",
+  "foxtaming.gift.received": "%s дарит вам лису %s!",
+  "foxtaming.release.confirm": "Отпустить %s на волю? Shift + ПКМ по ней ещё раз в течение 5 секунд",
+  "foxtaming.release.done": "%s отпущена на волю и снова стала дикой"
 }

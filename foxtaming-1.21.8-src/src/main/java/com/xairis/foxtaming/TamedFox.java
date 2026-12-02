@@ -75,8 +75,16 @@ public class TamedFox extends Wolf {
         String otherSkin = otherParent instanceof TamedFox f ? f.getSkin() : getSkin();
         if (level.random.nextInt(10) == 0) baby.setSkin(FoxSkins.random(level.random.nextBoolean(), level.random));
         else baby.setSkin(level.random.nextBoolean() ? getSkin() : otherSkin);
-        if (this.isTame() && this.getOwner() instanceof Player owner) {
-            baby.tame(owner);
+        // Лисёнок достаётся хозяину того родителя, которого покормили первым.
+        // Покормленный раньше «остывает» дольше, поэтому у него меньше оставшееся время влюблённости.
+        TamedFox first = this;
+        if (otherParent instanceof TamedFox o && o.isTame()
+                && (!this.isTame() || o.getInLoveTime() < this.getInLoveTime())) {
+            first = o;
+        }
+        if (first.isTame()) {
+            baby.setOwnerReference(first.getOwnerReference()); // работает, даже если хозяин не в сети
+            baby.setTame(true, true);
         }
         return baby;
     }

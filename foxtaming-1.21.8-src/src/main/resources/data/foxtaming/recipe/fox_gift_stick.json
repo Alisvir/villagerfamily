@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "foxtaming:fox_gift_stick",
+    "count": 1
+  }
+}

@@ -1,3 +1,16 @@
 {
-  "entity.foxtaming.tamed_fox": "Tamed Fox"
+  "entity.foxtaming.tamed_fox": "Tamed Fox",
+  "item.foxtaming.fox_whistle": "Fox Whistle",
+  "item.foxtaming.fox_gift_stick": "Gift Stick",
+  "foxtaming.whistle.called": "Whistle: foxes that came running — %s",
+  "foxtaming.whistle.none": "None of your free foxes are nearby (sitting ones stay put; foxes must be in this world and in loaded chunks)",
+  "foxtaming.gift.selected": "Fox %s selected as a gift. Now use the stick on a player",
+  "foxtaming.gift.not_yours": "This is not your fox",
+  "foxtaming.gift.none_selected": "First use the stick on your fox",
+  "foxtaming.gift.lost": "The selected fox can't be found — use the stick on it again",
+  "foxtaming.gift.self": "You can't gift a fox to yourself",
+  "foxtaming.gift.given": "You gave the fox %s to %s",
+  "foxtaming.gift.received": "%s gives you the fox %s!",
+  "foxtaming.release.confirm": "Release %s into the wild? Shift + right-click it again within 5 seconds",
+  "foxtaming.release.done": "%s was released and is wild again"
 }
