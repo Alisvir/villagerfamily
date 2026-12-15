@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "realmclasses"
+version = "1.0.0"
+displayName = "Realm Classes"
+authors = "Xairis"
+description = '''
+Классы в духе MMORPG (воин, маг, разбойник, жрец) с уровнями и способностями,
+и профессии с навыком 1–300: горное дело, кузнечное дело, кожевничество.
+'''
+
+[[dependencies.realmclasses]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.8,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.realmclasses]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.8,1.21.9)"
+ordering = "NONE"
+side = "BOTH"
