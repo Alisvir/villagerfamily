@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GSG",
+    "PNP",
+    "OCO"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "S": "minecraft:ink_sac",
+    "N": "minecraft:ghast_tear",
+    "P": "minecraft:dark_oak_planks",
+    "C": "minecraft:chest",
+    "O": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "realmclasses:altar_trickster",
+    "count": 1
+  }
+}

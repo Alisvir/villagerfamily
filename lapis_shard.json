@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "id": "realmclasses:lapis_shard",
+    "count": 4
+  }
+}

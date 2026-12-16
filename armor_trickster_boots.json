@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "A A",
+    "M M"
+  ],
+  "key": {
+    "M": "minecraft:leather",
+    "A": "minecraft:ink_sac"
+  },
+  "result": {
+    "id": "realmclasses:trickster_boots",
+    "count": 1
+  }
+}

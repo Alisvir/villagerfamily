@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MAM",
+    "M M"
+  ],
+  "key": {
+    "M": "minecraft:iron_ingot",
+    "A": "minecraft:redstone"
+  },
+  "result": {
+    "id": "realmclasses:warrior_helmet",
+    "count": 1
+  }
+}
