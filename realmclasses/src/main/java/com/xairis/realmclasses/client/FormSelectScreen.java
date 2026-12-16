@@ -82,6 +82,7 @@ public class FormSelectScreen extends Screen {
                     .withStyle(ChatFormatting.GRAY), x + BOX / 2, y + BOX + 4, 0xFF909090);
         }
         g.drawCenteredString(font, Component.translatable("realmclasses.gui.form_hint"), width / 2, y + BOX + 18, 0xFFA0A0A0);
+        g.drawCenteredString(font, Component.translatable("realmclasses.gui.skin_open_hint"), width / 2, y + BOX + 30, 0xFF6FBF4A);
     }
 
     private void choose(int i) {
@@ -97,6 +98,11 @@ public class FormSelectScreen extends Screen {
         for (int i = 0; i < IDS.length; i++) {
             int x = boxX(i);
             if (mouseX >= x && mouseX < x + BOX && mouseY >= y && mouseY < y + BOX) {
+                // ПКМ по лисе или кошке — выбор окраса
+                if (button == 1 && ("fox".equals(IDS[i]) || "cat".equals(IDS[i]))) {
+                    if (isOpen(i)) Minecraft.getInstance().setScreen(new SkinSelectScreen(IDS[i], this));
+                    return true;
+                }
                 choose(i);
                 return true;
             }

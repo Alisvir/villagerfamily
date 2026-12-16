@@ -39,7 +39,7 @@ import java.util.function.Predicate;
 
 /** Применение способностей на сервере: проверки уровня, перезарядки и ресурса, затем эффект. */
 public final class Abilities {
-    /** Слотов способностей (клавиши 1–0). */
+    /** Слотов способностей (клавиши 1–9 в режиме способностей). */
     public static final int SLOTS = 10;
     private static final Map<UUID, long[]> COOLDOWNS = new HashMap<>();
     private static final Map<UUID, Long> LAST_COMBAT = new HashMap<>();

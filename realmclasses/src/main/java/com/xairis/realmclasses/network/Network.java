@@ -23,6 +23,10 @@ public final class Network {
                 (p, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer sp) com.xairis.realmclasses.Progression.altarAction(sp, p.pos(), p.action());
                 }));
+        r.playToServer(SkinPayload.TYPE, SkinPayload.STREAM_CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer sp) com.xairis.realmclasses.Forms.setSkin(sp, p.form(), p.skin());
+                }));
         r.playToServer(ModePayload.TYPE, ModePayload.STREAM_CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer sp) Abilities.setMode(sp, p.on());

@@ -66,8 +66,7 @@ public class CharacterScreen extends Screen {
             boolean altar = i >= s.unlocked();
             boolean open = !altar && s.level() >= a.unlockLevel;
             g.renderItem(new ItemStack(a.icon), left, y);
-            String key = (i == 9 ? "0" : String.valueOf(i + 1))
-                    + (i < 4 ? "/" + ClientSetup.ABILITY_KEYS[i].getTranslatedKeyMessage().getString() : "");
+            String key = String.valueOf(i + 1);
             Component name = Component.literal("[" + key + "] ").withStyle(ChatFormatting.YELLOW)
                     .append(Component.translatable(a.nameKey()).withColor(open ? c.color : 0xFF808080));
             if (altar) name = name.copy().append(Component.translatable(

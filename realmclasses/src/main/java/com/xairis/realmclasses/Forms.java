@@ -242,12 +242,37 @@ public final class Forms {
                 : form == Form.CAT ? SoundEvents.OCELOT_AMBIENT
                 : form == Form.BIRD ? SoundEvents.PARROT_AMBIENT : SoundEvents.AZALEA_LEAVES_PLACE;
         p.level().playSound(null, p.getX(), p.getY(), p.getZ(), s, SoundSource.PLAYERS, 1F, form == Form.WOLF ? 0.6F : 1F);
-        PacketDistributor.sendToAllPlayers(new FormPayload(p.getUUID(), form == null ? "" : form.id));
+        PacketDistributor.sendToAllPlayers(new FormPayload(p.getUUID(), wire(p, form)));
     }
 
     /** Новому игроку — облики всех, кто сейчас в зверином облике. */
     public static void sendAllTo(ServerPlayer p) {
-        ACTIVE.forEach((uuid, form) -> PacketDistributor.sendToPlayer(p, new FormPayload(uuid, form.id)));
+        ACTIVE.forEach((uuid, form) -> {
+            ServerPlayer other = p.level().getServer().getPlayerList().getPlayer(uuid);
+            PacketDistributor.sendToPlayer(p, new FormPayload(uuid, other != null ? wire(other, form) : form.id));
+        });
+    }
+
+    /** Облик для клиентов: "fox:silver", "cat:siamese", "wolf"… ("" — свой облик). */
+    private static String wire(ServerPlayer p, Form form) {
+        if (form == null) return "";
+        String skin = Progression.data(p).skinFor(form.id);
+        return skin.isEmpty() ? form.id : form.id + ":" + skin;
+    }
+
+    /** Выбор окраса облика (лиса, кошка). Если друид сейчас в этом облике — все сразу увидят новый окрас. */
+    public static void setSkin(ServerPlayer p, String form, String skin) {
+        var d = Progression.data(p);
+        if (d.classType() != com.xairis.realmclasses.data.ClassType.DRUID) return;
+        if (!com.xairis.realmclasses.data.Skins.CAT.contains(skin) && !com.xairis.realmclasses.data.Skins.FOX.contains(skin)) return;
+        if ("fox".equals(form) && com.xairis.realmclasses.data.Skins.FOX.contains(skin)) d.foxSkin = skin;
+        else if ("cat".equals(form) && com.xairis.realmclasses.data.Skins.CAT.contains(skin)) d.catSkin = skin;
+        else return;
+        Progression.dirty(p);
+        Progression.sync(p);
+        Form active = ACTIVE.get(p.getUUID());
+        if (active != null && active.id.equals(form))
+            PacketDistributor.sendToAllPlayers(new FormPayload(p.getUUID(), wire(p, active)));
     }
 
     /** Пересчитать характеристики текущего облика (после смены специализации). */

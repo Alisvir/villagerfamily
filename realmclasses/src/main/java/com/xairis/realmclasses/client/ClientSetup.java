@@ -23,19 +23,12 @@ import org.lwjgl.glfw.GLFW;
 public final class ClientSetup {
     private static final String CATEGORY = "key.categories.realmclasses";
 
-    /** Способности 1–4: по умолчанию Z, X, C, V (меняются в «Управлении»). */
-    public static final KeyMapping[] ABILITY_KEYS = {
-            new KeyMapping("key.realmclasses.ability1", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_Z, CATEGORY),
-            new KeyMapping("key.realmclasses.ability2", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_X, CATEGORY),
-            new KeyMapping("key.realmclasses.ability3", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_C, CATEGORY),
-            new KeyMapping("key.realmclasses.ability4", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, CATEGORY),
-    };
-    /** Режим способностей: цифры 1–0 — способности, хотбар уезжает вверх и тускнеет. */
+    /** Режим способностей: цифры 1–9 — способности, хотбар уезжает вверх и тускнеет. */
     public static final KeyMapping MODE_KEY =
             new KeyMapping("key.realmclasses.mode", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, CATEGORY);
     public static boolean abilityMode = false;
     /** Слотов на панели в режиме способностей. */
-    public static final int MODE_SLOTS = 10;
+    public static final int MODE_SLOTS = 9;
 
     /** Окно персонажа: класс, способности, профессии. */
     public static final KeyMapping CHARACTER_KEY =
@@ -55,7 +48,6 @@ public final class ClientSetup {
     }
 
     private static void onKeys(RegisterKeyMappingsEvent e) {
-        for (KeyMapping k : ABILITY_KEYS) e.register(k);
         e.register(CHARACTER_KEY);
         e.register(MODE_KEY);
     }
@@ -95,11 +87,7 @@ public final class ClientSetup {
         ClassType cls = ClientState.data != null ? ClassType.byId(ClientState.data.cls()) : null;
         for (int i = 0; i < MODE_SLOTS; i++) {
             boolean clicked = false, down = false;
-            if (i < ABILITY_KEYS.length) {
-                while (ABILITY_KEYS[i].consumeClick()) clicked = true;
-                down = ABILITY_KEYS[i].isDown();
-            }
-            if (abilityMode) { // цифры хотбара забираем себе
+            if (abilityMode && i < mc.options.keyHotbarSlots.length) { // цифры хотбара 1–9 забираем себе
                 KeyMapping hk = mc.options.keyHotbarSlots[i];
                 while (hk.consumeClick()) clicked = true;
                 down |= hk.isDown();

@@ -17,10 +17,18 @@ public class PlayerData {
     public boolean guideGiven = false;
     /** Специализация пути: 0 — не выбрана, 1 или 2 (см. Specs). */
     public int spec = 0;
+
+    /** Окрас для облика ("fox"/"cat"), иначе пусто. */
+    public String skinFor(String form) {
+        return "fox".equals(form) ? foxSkin : "cat".equals(form) ? catSkin : "";
+    }
     /** Испытание друида на 20-м уровне — приручённые звери (биты: кошка, попугай, волк, лиса). */
     public int trial = 0;
 
     public static final int TRIAL_DONE = 0b1111;
+    /** Выбранные окрасы обликов друида. */
+    public String foxSkin = Skins.DEFAULT_FOX;
+    public String catSkin = Skins.DEFAULT_CAT;
 
     public static final Codec<PlayerData> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.optionalFieldOf("class", "").forGetter(d -> d.cls),
@@ -30,11 +38,14 @@ public class PlayerData {
             Codec.BOOL.optionalFieldOf("guide", false).forGetter(d -> d.guideGiven),
             Codec.INT.optionalFieldOf("unlocked", 1).forGetter(d -> d.unlocked),
             Codec.INT.optionalFieldOf("spec", 0).forGetter(d -> d.spec),
-            Codec.INT.optionalFieldOf("trial", 0).forGetter(d -> d.trial)
+            Codec.INT.optionalFieldOf("trial", 0).forGetter(d -> d.trial),
+            Codec.STRING.optionalFieldOf("fox_skin", Skins.DEFAULT_FOX).forGetter(d -> d.foxSkin),
+            Codec.STRING.optionalFieldOf("cat_skin", Skins.DEFAULT_CAT).forGetter(d -> d.catSkin)
     ).apply(i, PlayerData::create));
 
     private static PlayerData create(String cls, int level, int xp, float resource,
-                                     boolean guide, int unlocked, int spec, int trial) {
+                                     boolean guide, int unlocked, int spec, int trial,
+                                     String foxSkin, String catSkin) {
         PlayerData d = new PlayerData();
         d.cls = cls;
         d.level = level;
@@ -44,6 +55,8 @@ public class PlayerData {
         d.unlocked = unlocked;
         d.spec = spec;
         d.trial = trial;
+        d.foxSkin = foxSkin;
+        d.catSkin = catSkin;
         return d;
     }
 

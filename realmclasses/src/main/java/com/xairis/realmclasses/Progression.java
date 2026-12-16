@@ -582,6 +582,6 @@ public final class Progression {
     public static void sync(ServerPlayer p) {
         PlayerData d = data(p);
         PacketDistributor.sendToPlayer(p, new SyncPayload(d.cls, d.level, d.xp, PlayerData.xpNeeded(d.level),
-                d.resource, d.maxResource(), Abilities.cooldownsLeft(p), d.unlocked, d.spec, d.trial));
+                d.resource, d.maxResource(), Abilities.cooldownsLeft(p), d.unlocked, d.spec, d.trial, d.foxSkin, d.catSkin));
     }
 }
