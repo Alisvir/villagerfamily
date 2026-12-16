@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "realmclasses:druid"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "realmclasses:druid"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "realmclasses:warrior"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "realmclasses:warrior"
+      }
+    ]
+  }
+}

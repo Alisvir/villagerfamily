@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "realmclasses:trickster"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "realmclasses:trickster"
+      }
+    ]
+  }
+}
