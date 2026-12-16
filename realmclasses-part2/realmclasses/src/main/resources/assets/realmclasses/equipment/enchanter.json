@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "realmclasses:enchanter"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "realmclasses:enchanter"
+      }
+    ]
+  }
+}

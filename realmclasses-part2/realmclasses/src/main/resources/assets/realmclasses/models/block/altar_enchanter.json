@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "realmclasses:block/altar_enchanter_top",
+    "side": "realmclasses:block/altar_enchanter_side",
+    "bottom": "minecraft:block/obsidian"
+  }
+}

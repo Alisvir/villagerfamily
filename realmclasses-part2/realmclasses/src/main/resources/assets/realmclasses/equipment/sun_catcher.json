@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "realmclasses:sun_catcher"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "realmclasses:sun_catcher"
+      }
+    ]
+  }
+}
