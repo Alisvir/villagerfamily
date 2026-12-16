@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GSG",
+    "ONO",
+    "OOO"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "S": "minecraft:iron_sword",
+    "N": "minecraft:magma_cream",
+    "O": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "realmclasses:altar_warrior",
+    "count": 1
+  }
+}
