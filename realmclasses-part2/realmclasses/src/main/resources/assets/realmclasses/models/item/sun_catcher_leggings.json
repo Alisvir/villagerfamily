@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "realmclasses:item/sun_catcher_leggings"
-  }
-}

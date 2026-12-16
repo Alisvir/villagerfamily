@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "top": "realmclasses:block/altar_warrior_top",
-    "side": "realmclasses:block/altar_warrior_side",
-    "bottom": "minecraft:block/obsidian"
-  }
-}

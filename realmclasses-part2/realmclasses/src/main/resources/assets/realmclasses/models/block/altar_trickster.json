@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "top": "realmclasses:block/altar_trickster_top",
-    "side": "realmclasses:block/altar_trickster_side",
-    "bottom": "minecraft:block/dark_oak_planks"
-  }
-}
