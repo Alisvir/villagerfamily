@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "realmclasses:altar_sun_catcher",
-    "realmclasses:altar_warrior",
-    "realmclasses:altar_druid",
-    "realmclasses:altar_enchanter"
-  ]
-}
